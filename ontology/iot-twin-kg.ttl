@@ -1,0 +1,652 @@
+@prefix : <http://www.semanticweb.org/euroneuro/ontologies/2026/11/untitled-ontology-19/> .
+@prefix td: <https://www.w3.org/2019/wot/td#> .
+@prefix aas: <https://admin-shell.io/aas/3/0/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix twin: <http://neurozeljko.org/ontologies/iot-digital-twin#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix brick: <https://brickschema.org/schema/Brick#> .
+@prefix saref: <https://saref.etsi.org/core/> .
+@prefix s4ener: <https://saref.etsi.org/saref4ener/> .
+@base <http://www.semanticweb.org/euroneuro/ontologies/2026/11/untitled-ontology-19/> .
+
+<http://neurozeljko.org/ontologies/iot-digital-twin> rdf:type owl:Ontology .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled
+<http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#coolsAsset
+twin:coolsAsset rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf twin:feedsInfrastructure .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#feedsInfrastructure
+twin:feedsInfrastructure rdf:type owl:ObjectProperty ,
+                                  owl:TransitiveProperty ;
+                         rdfs:domain twin:PhysicalInfrastructureAsset ;
+                         rdfs:range twin:PhysicalInfrastructureAsset .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#hostsWorkload
+twin:hostsWorkload rdf:type owl:ObjectProperty ;
+                   rdfs:subPropertyOf twin:feedsInfrastructure .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#playsOperationalRole
+twin:playsOperationalRole rdf:type owl:ObjectProperty ;
+                          rdfs:domain twin:PhysicalInfrastructureAsset ;
+                          rdfs:range twin:OperationalGridRole .
+
+
+###  http://qudt.org/schema/qudt/unit
+qudt:unit rdf:type owl:ObjectProperty ;
+          rdfs:range qudt:Unit .
+
+
+###  http://www.w3.org/ns/sosa/hasFeatureOfInterest
+sosa:hasFeatureOfInterest rdf:type owl:ObjectProperty ;
+                          rdfs:domain sosa:Observation ;
+                          rdfs:range twin:PhysicalInfrastructureAsset .
+
+
+###  http://www.w3.org/ns/sosa/madeBySensor
+sosa:madeBySensor rdf:type owl:ObjectProperty ;
+                  rdfs:domain sosa:Observation ;
+                  rdfs:range sosa:Sensor .
+
+
+###  https://brickschema.org/schema/Brick#hasLocation
+brick:hasLocation rdf:type owl:ObjectProperty ;
+                  rdfs:range brick:Location .
+
+
+###  https://saref.etsi.org/saref4ener/suppliesPowerTo
+s4ener:suppliesPowerTo rdf:type owl:ObjectProperty ;
+                       rdfs:subPropertyOf twin:feedsInfrastructure .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#aasGlobalAssetId
+twin:aasGlobalAssetId rdf:type owl:DatatypeProperty ;
+                      rdfs:range xsd:string .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#assetName
+twin:assetName rdf:type owl:DatatypeProperty ;
+               rdfs:range xsd:string .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#downtimeCostEurPerHour
+twin:downtimeCostEurPerHour rdf:type owl:DatatypeProperty ,
+                                     owl:FunctionalProperty ;
+                            rdfs:range xsd:decimal .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#observedNumericValue
+twin:observedNumericValue rdf:type owl:DatatypeProperty ,
+                                   owl:FunctionalProperty ;
+                          rdfs:range xsd:decimal .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#plannedMaxLoadMW
+twin:plannedMaxLoadMW rdf:type owl:DatatypeProperty ,
+                               owl:FunctionalProperty ;
+                      rdfs:range xsd:decimal .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#plannedMaxTempC
+twin:plannedMaxTempC rdf:type owl:DatatypeProperty ,
+                              owl:FunctionalProperty ;
+                     rdfs:range xsd:decimal .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#wotThingId
+twin:wotThingId rdf:type owl:DatatypeProperty ;
+                rdfs:range xsd:string .
+
+
+###  http://www.w3.org/ns/sosa/resultTime
+sosa:resultTime rdf:type owl:DatatypeProperty ;
+                rdfs:range xsd:dateTime .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#AIGPURack
+twin:AIGPURack rdf:type owl:Class ;
+               rdfs:subClassOf twin:PhysicalInfrastructureAsset .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#AutomatedProductionLine
+twin:AutomatedProductionLine rdf:type owl:Class ;
+                             rdfs:subClassOf twin:PhysicalInfrastructureAsset .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#CascadeAtRiskAsset
+twin:CascadeAtRiskAsset rdf:type owl:Class ;
+                        rdfs:subClassOf twin:PhysicalInfrastructureAsset .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#ComputeWorkloadCluster
+twin:ComputeWorkloadCluster rdf:type owl:Class ;
+                            rdfs:subClassOf twin:PhysicalInfrastructureAsset .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#CoolantDistributionUnit
+twin:CoolantDistributionUnit rdf:type owl:Class ;
+                             rdfs:subClassOf twin:PhysicalInfrastructureAsset .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#CoolingChiller
+twin:CoolingChiller rdf:type owl:Class ;
+                    rdfs:subClassOf twin:PhysicalInfrastructureAsset .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#CriticalAlertAsset
+twin:CriticalAlertAsset rdf:type owl:Class ;
+                        rdfs:subClassOf twin:PhysicalInfrastructureAsset .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#CriticalComputeConsumerRole
+twin:CriticalComputeConsumerRole rdf:type owl:Class ;
+                                 rdfs:subClassOf twin:OperationalGridRole .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#LiquidCoolingProviderRole
+twin:LiquidCoolingProviderRole rdf:type owl:Class ;
+                               rdfs:subClassOf twin:OperationalGridRole .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#ModularUPS
+twin:ModularUPS rdf:type owl:Class ;
+                rdfs:subClassOf twin:PhysicalInfrastructureAsset .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#OperationalGridRole
+twin:OperationalGridRole rdf:type owl:Class .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#OverheatedCriticalAsset
+twin:OverheatedCriticalAsset rdf:type owl:Class ;
+                             rdfs:subClassOf twin:CriticalAlertAsset .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#PhysicalInfrastructureAsset
+twin:PhysicalInfrastructureAsset rdf:type owl:Class .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#PowerOverloadedAsset
+twin:PowerOverloadedAsset rdf:type owl:Class ;
+                          rdfs:subClassOf twin:CriticalAlertAsset .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#PowerTransformer
+twin:PowerTransformer rdf:type owl:Class ;
+                      rdfs:subClassOf twin:PhysicalInfrastructureAsset .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#PrimaryPowerFeederRole
+twin:PrimaryPowerFeederRole rdf:type owl:Class ;
+                            rdfs:subClassOf twin:OperationalGridRole .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#SwitchgearBus
+twin:SwitchgearBus rdf:type owl:Class ;
+                   rdfs:subClassOf twin:PhysicalInfrastructureAsset .
+
+
+###  http://qudt.org/schema/qudt/Unit
+qudt:Unit rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/sosa/Observation
+sosa:Observation rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/sosa/Sensor
+sosa:Sensor rdf:type owl:Class .
+
+
+###  https://brickschema.org/schema/Brick#Location
+brick:Location rdf:type owl:Class .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#ASSET_CDU_01
+twin:ASSET_CDU_01 rdf:type owl:NamedIndividual ,
+                           twin:CoolantDistributionUnit ;
+                  twin:coolsAsset twin:ASSET_RACK_B200_01 ,
+                                  twin:ASSET_RACK_B200_02 ,
+                                  twin:ASSET_RACK_B200_03 ;
+                  twin:playsOperationalRole twin:ROLE_LIQUID_COOLER ;
+                  brick:hasLocation twin:LOC_HALL_A_COOLING ;
+                  twin:assetName "Coolant Distribution Unit A1" ;
+                  twin:downtimeCostEurPerHour 15000.0 ;
+                  twin:plannedMaxTempC 38.0 .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#ASSET_CHILLER_01
+twin:ASSET_CHILLER_01 rdf:type owl:NamedIndividual ,
+                               twin:CoolingChiller ;
+                      twin:coolsAsset twin:ASSET_CDU_01 ;
+                      twin:playsOperationalRole twin:ROLE_LIQUID_COOLER ;
+                      brick:hasLocation twin:LOC_HALL_A_COOLING ;
+                      twin:assetName "Liquid Cooling Chiller Plant 1" ;
+                      twin:downtimeCostEurPerHour 22000.0 .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#ASSET_CLUSTER_TRAIN_01
+twin:ASSET_CLUSTER_TRAIN_01 rdf:type owl:NamedIndividual ,
+                                     twin:ComputeWorkloadCluster ;
+                            brick:hasLocation twin:LOC_HALL_A_COMPUTE ;
+                            twin:assetName "Foundation Model Training Cluster" ;
+                            twin:downtimeCostEurPerHour 85000.0 .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#ASSET_PROD_LINE_01
+twin:ASSET_PROD_LINE_01 rdf:type owl:NamedIndividual ,
+                                 twin:AutomatedProductionLine ;
+                        brick:hasLocation twin:LOC_FACTORY_WING_1 ;
+                        twin:assetName "Automated Cryo-Grid Production Line" ;
+                        twin:downtimeCostEurPerHour 42000.0 .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#ASSET_RACK_B200_01
+twin:ASSET_RACK_B200_01 rdf:type owl:NamedIndividual ,
+                                 twin:AIGPURack ;
+                        twin:hostsWorkload twin:ASSET_CLUSTER_TRAIN_01 ;
+                        twin:playsOperationalRole twin:ROLE_AI_CONSUMER ;
+                        brick:hasLocation twin:LOC_HALL_A_COMPUTE ;
+                        twin:assetName "NVIDIA GB200 NVL72 Rack #01" ;
+                        twin:downtimeCostEurPerHour 28000.0 .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#ASSET_RACK_B200_02
+twin:ASSET_RACK_B200_02 rdf:type owl:NamedIndividual ,
+                                 twin:AIGPURack ;
+                        twin:hostsWorkload twin:ASSET_CLUSTER_TRAIN_01 ;
+                        twin:playsOperationalRole twin:ROLE_AI_CONSUMER ;
+                        brick:hasLocation twin:LOC_HALL_A_COMPUTE ;
+                        twin:assetName "NVIDIA GB200 NVL72 Rack #02" ;
+                        twin:downtimeCostEurPerHour 28000.0 .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#ASSET_RACK_B200_03
+twin:ASSET_RACK_B200_03 rdf:type owl:NamedIndividual ,
+                                 twin:AIGPURack ;
+                        twin:hostsWorkload twin:ASSET_PROD_LINE_01 ;
+                        twin:playsOperationalRole twin:ROLE_AI_CONSUMER ;
+                        brick:hasLocation twin:LOC_HALL_A_COMPUTE ;
+                        twin:assetName "NVIDIA GB200 NVL72 Rack #03" ;
+                        twin:downtimeCostEurPerHour 24000.0 .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#ASSET_RACK_B200_04
+twin:ASSET_RACK_B200_04 rdf:type owl:NamedIndividual ,
+                                 twin:AIGPURack ;
+                        brick:hasLocation twin:LOC_HALL_A_COMPUTE ;
+                        twin:assetName "NVIDIA GB200 Inference Rack #04" ;
+                        twin:downtimeCostEurPerHour 19000.0 .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#ASSET_SWG_MV_01
+twin:ASSET_SWG_MV_01 rdf:type owl:NamedIndividual ,
+                              twin:SwitchgearBus ;
+                     brick:hasLocation twin:LOC_HALL_A_POWER ;
+                     s4ener:suppliesPowerTo twin:ASSET_CHILLER_01 ,
+                                            twin:ASSET_UPS_01 ;
+                     twin:assetName "33kV Switchgear Bus A" ;
+                     twin:downtimeCostEurPerHour 12000.0 .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#ASSET_TX_400KV_01
+twin:ASSET_TX_400KV_01 rdf:type owl:NamedIndividual ,
+                                twin:PowerTransformer ;
+                       twin:playsOperationalRole twin:ROLE_GRID_FEEDER ;
+                       brick:hasLocation twin:LOC_SUBSTATION_NORTH ;
+                       s4ener:suppliesPowerTo twin:ASSET_SWG_MV_01 ;
+                       twin:assetName "Main Transformer TX-01" ;
+                       twin:downtimeCostEurPerHour 35000.0 ;
+                       twin:plannedMaxLoadMW 110.0 ;
+                       twin:plannedMaxTempC 85.0 .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#ASSET_TX_400KV_02
+twin:ASSET_TX_400KV_02 rdf:type owl:NamedIndividual ,
+                                twin:PowerTransformer ;
+                       twin:playsOperationalRole twin:ROLE_GRID_FEEDER ;
+                       brick:hasLocation twin:LOC_SUBSTATION_NORTH ;
+                       s4ener:suppliesPowerTo twin:ASSET_RACK_B200_04 ;
+                       twin:assetName "Backup Transformer TX-02" ;
+                       twin:downtimeCostEurPerHour 35000.0 ;
+                       twin:plannedMaxLoadMW 110.0 ;
+                       twin:plannedMaxTempC 85.0 .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#ASSET_UPS_01
+twin:ASSET_UPS_01 rdf:type owl:NamedIndividual ,
+                           twin:ModularUPS ;
+                  brick:hasLocation twin:LOC_HALL_A_POWER ;
+                  s4ener:suppliesPowerTo twin:ASSET_RACK_B200_01 ,
+                                         twin:ASSET_RACK_B200_02 ,
+                                         twin:ASSET_RACK_B200_03 ;
+                  twin:assetName "Modular Megawatt UPS Bank A" ;
+                  twin:downtimeCostEurPerHour 18000.0 .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#LOC_FACTORY_WING_1
+twin:LOC_FACTORY_WING_1 rdf:type owl:NamedIndividual ,
+                                 brick:Location .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#LOC_HALL_A_COMPUTE
+twin:LOC_HALL_A_COMPUTE rdf:type owl:NamedIndividual ,
+                                 brick:Location .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#LOC_HALL_A_COOLING
+twin:LOC_HALL_A_COOLING rdf:type owl:NamedIndividual ,
+                                 brick:Location .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#LOC_HALL_A_POWER
+twin:LOC_HALL_A_POWER rdf:type owl:NamedIndividual ,
+                               brick:Location .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#LOC_SUBSTATION_NORTH
+twin:LOC_SUBSTATION_NORTH rdf:type owl:NamedIndividual ,
+                                   brick:Location .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#OBS_CDU01_TEMP_001
+twin:OBS_CDU01_TEMP_001 rdf:type owl:NamedIndividual ,
+                                 sosa:Observation ;
+                        qudt:unit unit:DEG_C ;
+                        sosa:hasFeatureOfInterest twin:ASSET_CDU_01 ;
+                        sosa:madeBySensor twin:SENSOR_TEMP_CDU01 ;
+                        twin:observedNumericValue 46.2 ;
+                        sosa:resultTime "2026-12-10T14:55:05Z"^^xsd:dateTime .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#OBS_TX01_PWR_001
+twin:OBS_TX01_PWR_001 rdf:type owl:NamedIndividual ,
+                               sosa:Observation ;
+                      qudt:unit unit:MegaW ;
+                      sosa:hasFeatureOfInterest twin:ASSET_TX_400KV_01 ;
+                      sosa:madeBySensor twin:SENSOR_PWR_TX01 ;
+                      twin:observedNumericValue 118.5 ;
+                      sosa:resultTime "2026-12-10T14:55:00Z"^^xsd:dateTime .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#OBS_TX01_TEMP_001
+twin:OBS_TX01_TEMP_001 rdf:type owl:NamedIndividual ,
+                                sosa:Observation ;
+                       qudt:unit unit:DEG_C ;
+                       sosa:hasFeatureOfInterest twin:ASSET_TX_400KV_01 ;
+                       sosa:madeBySensor twin:SENSOR_TEMP_TX01 ;
+                       twin:observedNumericValue 98.4 ;
+                       sosa:resultTime "2026-12-10T14:55:00Z"^^xsd:dateTime .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#OBS_TX02_PWR_001
+twin:OBS_TX02_PWR_001 rdf:type owl:NamedIndividual ,
+                               sosa:Observation ;
+                      qudt:unit unit:MegaW ;
+                      sosa:hasFeatureOfInterest twin:ASSET_TX_400KV_02 ;
+                      sosa:madeBySensor twin:SENSOR_PWR_TX02 ;
+                      twin:observedNumericValue 74.0 ;
+                      sosa:resultTime "2026-12-10T14:55:00Z"^^xsd:dateTime .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#OBS_TX02_TEMP_001
+twin:OBS_TX02_TEMP_001 rdf:type owl:NamedIndividual ,
+                                sosa:Observation ;
+                       qudt:unit unit:DEG_C ;
+                       sosa:hasFeatureOfInterest twin:ASSET_TX_400KV_02 ;
+                       sosa:madeBySensor twin:SENSOR_TEMP_TX02 ;
+                       twin:observedNumericValue 68.2 ;
+                       sosa:resultTime "2026-12-10T14:55:00Z"^^xsd:dateTime .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#ROLE_AI_CONSUMER
+twin:ROLE_AI_CONSUMER rdf:type owl:NamedIndividual ,
+                               twin:CriticalComputeConsumerRole .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#ROLE_GRID_FEEDER
+twin:ROLE_GRID_FEEDER rdf:type owl:NamedIndividual ,
+                               twin:PrimaryPowerFeederRole .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#ROLE_LIQUID_COOLER
+twin:ROLE_LIQUID_COOLER rdf:type owl:NamedIndividual ,
+                                 twin:LiquidCoolingProviderRole .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#SENSOR_PWR_TX01
+twin:SENSOR_PWR_TX01 rdf:type owl:NamedIndividual ,
+                              sosa:Sensor ;
+                     qudt:unit unit:MegaW ;
+                     brick:hasLocation twin:LOC_SUBSTATION_NORTH ;
+                     twin:wotThingId "urn:dev:wot:nordic-gw:sensor-pwr-tx01" .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#SENSOR_PWR_TX02
+twin:SENSOR_PWR_TX02 rdf:type owl:NamedIndividual ,
+                              sosa:Sensor ;
+                     qudt:unit unit:MegaW ;
+                     brick:hasLocation twin:LOC_SUBSTATION_NORTH ;
+                     twin:wotThingId "urn:dev:wot:nordic-gw:sensor-pwr-tx02" .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#SENSOR_TEMP_CDU01
+twin:SENSOR_TEMP_CDU01 rdf:type owl:NamedIndividual ,
+                                sosa:Sensor ;
+                       qudt:unit unit:DEG_C ;
+                       brick:hasLocation twin:LOC_HALL_A_COOLING ;
+                       twin:wotThingId "urn:dev:wot:nordic-gw:sensor-temp-cdu01" .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#SENSOR_TEMP_TX01
+twin:SENSOR_TEMP_TX01 rdf:type owl:NamedIndividual ,
+                               sosa:Sensor ;
+                      qudt:unit unit:DEG_C ;
+                      brick:hasLocation twin:LOC_SUBSTATION_NORTH ;
+                      twin:wotThingId "urn:dev:wot:nordic-gw:sensor-temp-tx01" .
+
+
+###  http://neurozeljko.org/ontologies/iot-digital-twin#SENSOR_TEMP_TX02
+twin:SENSOR_TEMP_TX02 rdf:type owl:NamedIndividual ,
+                               sosa:Sensor ;
+                      qudt:unit unit:DEG_C ;
+                      brick:hasLocation twin:LOC_SUBSTATION_NORTH ;
+                      twin:wotThingId "urn:dev:wot:nordic-gw:sensor-temp-tx02" .
+
+
+###  http://qudt.org/vocab/unit/DEG_C
+unit:DEG_C rdf:type owl:NamedIndividual ,
+                    qudt:Unit .
+
+
+###  http://qudt.org/vocab/unit/MegaW
+unit:MegaW rdf:type owl:NamedIndividual ,
+                    qudt:Unit .
+
+
+#################################################################
+#    Rules
+#################################################################
+
+:a rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:target rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:obs rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:obsVal rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+:planVal rdf:type <http://www.w3.org/2003/11/swrl#Variable> .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "SWRL_03_CascadingRisk" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> twin:CriticalAlertAsset ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :a
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> twin:feedsInfrastructure ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> :a ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> :target
+                                                                ] ;
+                                                      rdf:rest rdf:nil
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> twin:CascadeAtRiskAsset ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :target
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "SWRL_02_PowerOverload" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> twin:PhysicalInfrastructureAsset ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :a
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> sosa:hasFeatureOfInterest ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> :obs ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> :a
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> qudt:unit ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> :obs ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> unit:MegaW
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> twin:observedNumericValue ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> :obs ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument2> :obsVal
+                                                                                      ] ;
+                                                                            rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                       rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#propertyPredicate> twin:plannedMaxLoadMW ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument1> :a ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument2> :planVal
+                                                                                                 ] ;
+                                                                                       rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                  rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#BuiltinAtom> ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#builtin> <http://www.w3.org/2003/11/swrlb#greaterThan> ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#arguments> ( :obsVal
+                                                                                                                                                           :planVal
+                                                                                                                                                         )
+                                                                                                            ] ;
+                                                                                                  rdf:rest rdf:nil
+                                                                                                ]
+                                                                                     ]
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> twin:PowerOverloadedAsset ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :a
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+[ <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> "true"^^xsd:boolean ;
+   rdfs:comment "" ;
+   rdfs:label "SWRL_01_ThermalDeviation" ;
+   rdf:type <http://www.w3.org/2003/11/swrl#Imp> ;
+   <http://www.w3.org/2003/11/swrl#body> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> twin:PhysicalInfrastructureAsset ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :a
+                                                     ] ;
+                                           rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                      rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                  <http://www.w3.org/2003/11/swrl#propertyPredicate> sosa:hasFeatureOfInterest ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument1> :obs ;
+                                                                  <http://www.w3.org/2003/11/swrl#argument2> :a
+                                                                ] ;
+                                                      rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                 rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#IndividualPropertyAtom> ;
+                                                                             <http://www.w3.org/2003/11/swrl#propertyPredicate> qudt:unit ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument1> :obs ;
+                                                                             <http://www.w3.org/2003/11/swrl#argument2> unit:DEG_C
+                                                                           ] ;
+                                                                 rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                            rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
+                                                                                        <http://www.w3.org/2003/11/swrl#propertyPredicate> twin:observedNumericValue ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument1> :obs ;
+                                                                                        <http://www.w3.org/2003/11/swrl#argument2> :obsVal
+                                                                                      ] ;
+                                                                            rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                       rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#DatavaluedPropertyAtom> ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#propertyPredicate> twin:plannedMaxTempC ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument1> :a ;
+                                                                                                   <http://www.w3.org/2003/11/swrl#argument2> :planVal
+                                                                                                 ] ;
+                                                                                       rdf:rest [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                                                                                  rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#BuiltinAtom> ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#builtin> <http://www.w3.org/2003/11/swrlb#greaterThan> ;
+                                                                                                              <http://www.w3.org/2003/11/swrl#arguments> ( :obsVal
+                                                                                                                                                           :planVal
+                                                                                                                                                         )
+                                                                                                            ] ;
+                                                                                                  rdf:rest rdf:nil
+                                                                                                ]
+                                                                                     ]
+                                                                          ]
+                                                               ]
+                                                    ]
+                                         ] ;
+   <http://www.w3.org/2003/11/swrl#head> [ rdf:type <http://www.w3.org/2003/11/swrl#AtomList> ;
+                                           rdf:first [ rdf:type <http://www.w3.org/2003/11/swrl#ClassAtom> ;
+                                                       <http://www.w3.org/2003/11/swrl#classPredicate> twin:OverheatedCriticalAsset ;
+                                                       <http://www.w3.org/2003/11/swrl#argument1> :a
+                                                     ] ;
+                                           rdf:rest rdf:nil
+                                         ]
+ ] .
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

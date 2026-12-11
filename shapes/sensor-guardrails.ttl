@@ -1,0 +1,23 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix brick: <https://brickschema.org/schema/Brick#> .
+@prefix twin: <http://neurozeljko.org/ontologies/iot-digital-twin#> .
+
+twin:SensorRegistrationShape
+    a sh:NodeShape ;
+    sh:targetClass sosa:Sensor ;
+    sh:property [
+        sh:path qudt:unit ;
+        sh:minCount 1 ;
+        sh:class qudt:Unit ;
+        sh:severity sh:Violation ;
+        sh:message "SHACL BLOCK: IoT Sensor registration rejected — missing mandatory QUDT unit of measure (qudt:unit)." ;
+    ] ;
+    sh:property [
+        sh:path brick:hasLocation ;
+        sh:minCount 1 ;
+        sh:class brick:Location ;
+        sh:severity sh:Violation ;
+        sh:message "SHACL BLOCK: IoT Sensor registration rejected — missing mandatory Brick spatial location (brick:hasLocation)." ;
+    ] .
