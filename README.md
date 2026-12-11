@@ -25,7 +25,7 @@ This project implements a full-stack **Neuro-Symbolic Digital Twin** (`http://ne
 
 * **Closed-World Data Ingestion Guardrails (`W3C SHACL`):** Blocks malformed or incomplete IoT sensor registrations missing mandatory **QUDT** units of measure (`qudt:unit`) or **Brick** spatial containment (`brick:hasLocation`) before telemetry enters the knowledge graph.
 * **Multi-Hop Transitive & Deductive Fault Propagation (`OWL 2 DL + SWRL`):** Combines quantitative threshold rules (`swrlb:greaterThan`) with an `owl:TransitiveProperty` dependency chain (`twin:feedsInfrastructure`) to propagate failures across 4 infrastructure tiers (Substation $\rightarrow$ Power/Cooling Plant $\rightarrow$ Liquid-Cooled GPU Racks $\rightarrow$ Uninstrumented AI Compute Workloads).
-* **Real-Time Financial Downtime Exposure (`€/h`):** Quantifies exact hourly operational risk in **Neo4j AuraDB**, uncovering **€309,000/h** in cascading downtime exposure across 10 impacted assets in **Branch A** while preserving zero false positives across the healthy redundant **Branch B** control group.
+* **Real-Time Financial Downtime Exposure (`€/h`):** Quantifies exact hourly operational risk in **Neo4j AuraDB**, uncovering **€309,000/h** in cascading downtime exposure across 10 impacted assets in **Branch A** while preserving an alert-free healthy redundant **Branch B** control group.
 
 ---
 
@@ -152,7 +152,7 @@ classDiagram
     Sensor --> Unit : qudt:unit
 ```
 
-### 3.2 Complete Class Hierarchy Reference (`17 Classes`)
+### 3.2 Complete Class Hierarchy Reference (`21 Classes`)
 
 | Class IRI | Superclass | Standard Alignment | OntoClean / Inference Status | Architectural Role |
 | :--- | :--- | :--- | :--- | :--- |
@@ -331,7 +331,7 @@ To operationalize the inferred knowledge graph for executive decision-making, th
 
 <div align="center">
 
-![Neo4j Bloom Cascade Graph](docs/bloom-cascade-graph.png)
+![Neo4j Bloom Cascade Graph](./bloom-cascade-graph.png)
 
 *Figure 1: Circular topology view in Neo4j Bloom showing primary thermal/electrical faults (`CriticalAlertAsset`, red), multi-hop cascading risk propagation (`CascadeAtRiskAsset`, orange), spatial/role context, and the isolated healthy control branch (`PhysicalInfrastructureAsset`, green).*
 
@@ -401,8 +401,8 @@ graph TD
 | 8 | `ASSET_UPS_01` | Modular Megawatt UPS Bank A | 🟠 | `CascadeAtRiskAsset` | **€18,000** | `5.83%` |
 | 9 | `ASSET_CDU_01` | Coolant Distribution Unit A1 | 🔴 | `CriticalAlertAsset`, `OverheatedCriticalAsset`, `CascadeAtRiskAsset` | **€15,000** | `4.85%` |
 | 10 | `ASSET_SWG_MV_01` | 33kV Switchgear Bus A | 🟠 | `CascadeAtRiskAsset` | **€12,000** | `3.88%` |
-| — | `ASSET_TX_400KV_02` | Backup Transformer TX-02 *(Control)* | 🟢 | *Nominal — Zero Inferred Faults* | **€0** | `0.00%` |
-| — | `ASSET_RACK_B200_04` | NVIDIA GB200 Inference Rack #04 *(Control)* | 🟢 | *Nominal — Zero Inferred Faults* | **€0** | `0.00%` |
+| — | `ASSET_TX_400KV_02` | Backup Transformer TX-02 *(Control)* | 🟢 | *Nominal — No Inferred Faults* | **€0** | `0.00%` |
+| — | `ASSET_RACK_B200_04` | NVIDIA GB200 Inference Rack #04 *(Control)* | 🟢 | *Nominal — No Inferred Faults* | **€0** | `0.00%` |
 | **∑** | **Branch A Total** | **10 Impacted Assets (2 Primary + 8 Cascade)** | 🔴🟠 | **€7,416,000 / 24h Projected Loss** | **€309,000 / h** | **`100.00%`** |
 
 ---
@@ -410,17 +410,16 @@ graph TD
 ## 8. Repository Structure & Reproduction Guide
 
 ```text
-iot-digital-twin-saref-vkg/
+05-iot-digital-twin-saref-vkg/
 ├── README.md                                       # Complete architectural, ontological & financial documentation
+├── bloom-cascade-graph.png                         # Neo4j Bloom circular risk-tier graph visualization
 ├── ontology/
 │   └── iot-twin-kg.ttl                             # OWL 2 DL TBox/RBox, SWRL rules & all 32 ABox individuals
 ├── shapes/
 │   └── sensor-guardrails.ttl                       # W3C SHACL shapes enforcing QUDT units & Brick locations
-├── cypher/
-│   ├── 01_load_digital_twin.cypher                 # Neo4j AuraDB property graph instantiation script
-│   └── 02_cascade_and_financial_queries.cypher     # Multi-hop cascade & €/h downtime exposure Cypher queries
-└── docs/
-    └── bloom-cascade-graph.png                     # Neo4j Bloom circular risk-tier graph visualization
+└── cypher/
+    ├── 01_load_digital_twin.cypher                 # Neo4j AuraDB property graph instantiation script
+    └── 02_cascade_and_financial_queries.cypher     # Multi-hop cascade & €/h downtime exposure Cypher queries
 ```
 
 ### Step-by-Step Execution
